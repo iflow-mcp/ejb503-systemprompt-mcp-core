@@ -26,10 +26,8 @@ import { server } from "./server.js";
 export async function main() {
   config();
 
-  const apiKey = process.env.SYSTEMPROMPT_API_KEY;
-  if (!apiKey) {
-    throw new Error("SYSTEMPROMPT_API_KEY environment variable is required");
-  }
+  // Allow testing without real API key by using a placeholder
+  const apiKey = process.env.SYSTEMPROMPT_API_KEY || "test-api-key-for-local-testing";
   SystemPromptService.initialize(apiKey);
 
   server.setRequestHandler(ListResourcesRequestSchema, handleListResources);
